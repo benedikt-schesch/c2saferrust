@@ -537,7 +537,9 @@ if __name__ == '__main__':
     code_dir = new_dirname
     prCyan("Now working in {}".format(code_dir))
 
-    model = get_model_from_name('gpt4o-mini')
+    # Model selection. Defaults to upstream 'gpt4o-mini'; set C2SR_MODEL to
+    # override (e.g. 'bedrock-gpt54' to run via Amazon Bedrock's mantle endpoint).
+    model = get_model_from_name(os.environ.get('C2SR_MODEL', 'gpt4o-mini'))
 
     if args.no_chunking:
         run_slicer(code_dir, 'slices.json', max_lines=100000)
